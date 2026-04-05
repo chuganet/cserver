@@ -1,0 +1,49 @@
+{
+  "name": "cserver",
+  "version": "0.0.1-beta.1-E1-1.1.0",
+  "description": "Фреймворк для ускоренной разработки серверных приложений, интегрированных с экосистемой 1С (Битрикс24, 1С: УНФ, 1С: БП)",
+  "main": "dist/index.js",
+  "scripts": {
+    "_clear": "node -e \"process.stdout.write('\\x1Bc')\"",
+    "dev": "ENV_NODE=development npm run _clear && ENV_NODE=development tsx watch src/index.ts",
+    "dev:node": "ENV_NODE=development npm run _clear && ENV_NODE=development node --watch --import tsx src/index.ts",
+    "build": "npm run _clear && npm run format:check && npm run lint && tsc && tsc-alias -p tsconfig.json",
+    "build:no-lint": "npm run _clear && tsc && tsc-alias -p tsconfig.json",
+    "start": "ENV_NODE=production npm run _clear && ENV_NODE=production node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ignore-pattern src/lint-sandbox.ts",
+    "lint:fix": "eslint . --ignore-pattern src/lint-sandbox.ts --fix",
+    "lint:all": "eslint .",
+    "lint:fix:all": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "imports": {
+    "@env-loader": "./src/infra/env-loader/index.ts",
+    "@env-loader/*": "./src/infra/env-loader/*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.5.2",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "tsc-alias": "^1.8.16",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "reflect-metadata": "^0.2.2"
+  },
+  "engines": {
+    "node": ">=25"
+  }
+}
