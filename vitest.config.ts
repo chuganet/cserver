@@ -2,6 +2,7 @@ import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
 const envLoaderRoot = path.resolve(__dirname, 'src/infra/env-loader');
+const loggerRoot = path.resolve(__dirname, 'src/infra/logger');
 
 export default defineConfig({
   test: {
@@ -10,6 +11,14 @@ export default defineConfig({
   },
   resolve: {
     alias: [
+      {
+        find: /^@logger\/(.+)$/,
+        replacement: `${loggerRoot}/$1`,
+      },
+      {
+        find: '@logger',
+        replacement: path.join(loggerRoot, 'index.ts'),
+      },
       {
         find: /^@env-loader\/(.+)$/,
         replacement: `${envLoaderRoot}/$1`,

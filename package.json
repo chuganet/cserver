@@ -1,6 +1,6 @@
 {
   "name": "cserver",
-  "version": "0.0.1-beta.1-E1-1.1.0",
+  "version": "0.0.1-alpha.2-L1-0.1.0",
   "description": "Фреймворк для ускоренной разработки серверных приложений, интегрированных с экосистемой 1С (Битрикс24, 1С: УНФ, 1С: БП)",
   "main": "dist/index.js",
   "scripts": {
@@ -26,7 +26,9 @@
   "type": "module",
   "imports": {
     "@env-loader": "./src/infra/env-loader/index.ts",
-    "@env-loader/*": "./src/infra/env-loader/*"
+    "@env-loader/*": "./src/infra/env-loader/*",
+    "@logger": "./src/infra/logger/index.ts",
+    "@logger/*": "./src/infra/logger/*"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

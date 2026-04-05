@@ -12,7 +12,9 @@
     "paths": {
       "@/*": ["./src/*"],
       "@env-loader": ["./src/infra/env-loader/index.ts"],
-      "@env-loader/*": ["./src/infra/env-loader/*"]
+      "@env-loader/*": ["./src/infra/env-loader/*"],
+      "@logger": ["./src/infra/logger/index.ts"],
+      "@logger/*": ["./src/infra/logger/*"]
     },
 
     "experimentalDecorators": true,
